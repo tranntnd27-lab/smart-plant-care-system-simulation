@@ -1,0 +1,15 @@
+{
+  "thietbi": {
+    "DenLED": 1,
+    "DenLED_brightness": 70,
+    "MayBom": 1,
+    "MayBom_power": 19,
+    "Quat": 1,
+    "Quat_speed": 46
+  },
+  "vuon": {
+    "Doam": 100,
+    "DoamKhongKhi": 35,
+    "Nhietdo": 25
+  }
+}

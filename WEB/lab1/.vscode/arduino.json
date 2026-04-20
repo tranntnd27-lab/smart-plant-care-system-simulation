@@ -1,0 +1,5 @@
+{
+    "sketch": "wokwi_project/sketch.ino",
+    "board": "esp32:esp32:esp32",
+    "output": "../build"
+}

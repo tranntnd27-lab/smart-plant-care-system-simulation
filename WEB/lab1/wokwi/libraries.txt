@@ -1,0 +1,18 @@
+# Wokwi Project — PlantCare IoT
+# Sử dụng ESP32 + Firebase Realtime Database
+
+[wokwi]
+version = 1
+
+[[package]]
+name = "Firebase Arduino Client Library for ESP8266 and ESP32"
+version = "4.4.14"
+
+[[package]]
+name = "DHT sensor library"
+version = "1.4.4"
+
+[[package]]
+name = "Adafruit Unified Sensor"
+version = "1.1.9"
+

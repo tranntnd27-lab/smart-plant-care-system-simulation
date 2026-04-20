@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌿 CHĂM SÓC CÂY TRỒNG THÔNG MINH</title>
+  <meta name="description" content="Hệ thống giám sát và chăm sóc cây trồng thông minh">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== ANIMATED BACKGROUND ===== -->
+  <div id="particles-bg"></div>
+  <div class="scan-line"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header id="header">
+    <div class="logo">🌿 PlantCare <span>IoT</span></div>
+    <div class="header-clock">
+      <div id="clock">00:00:00</div>
+      <div id="date-display"></div>
+    </div>
+    <div class="live-badge"><span class="dot"></span>LIVE</div>
+  </header>
+
+  <!-- ===== INFO BAR ===== -->
+  <div id="info-bar">
+    <span class="info-item">👨‍🎓 <strong>Trần Ngọc Dũng</strong> — MSSV: 23119134</span>
+    <span class="info-sep">│</span>
+    <span class="info-item">👨‍🎓 <strong>Vũ Tiến Thành</strong> — MSSV: 23119203</span>
+    <span class="info-sep">│</span>
+    <span class="info-item">👨‍🎓 <strong>Võ Hoàng Phúc</strong> — MSSV: 23119196</span>
+  </div>
+
+  <!-- ===== MAIN ===== -->
+  <main id="main">
+
+    <!-- UNIFIED DASHBOARD PANEL -->
+    <div class="dashboard-panel" style="position:relative;">
+      <!-- HUD Corners -->
+      <div class="hud-corner hud-corner--tl"></div>
+      <div class="hud-corner hud-corner--tr"></div>
+      <div class="hud-corner hud-corner--bl"></div>
+      <div class="hud-corner hud-corner--br"></div>
+
+      <!-- COL 1: Môi Trường -->
+      <div class="panel-sensors">
+        <div class="panel-title">⬡ Môi Trường</div>
+
+        <div class="monitor-stat">
+          <div class="ms-icon c-orange">🌡️</div>
+          <div class="ms-info">
+            <span class="ms-label">Nhiệt độ <span class="badge" id="temp-badge">Tốt</span></span>
+            <span class="ms-val"><span id="nhietdo">--</span><span class="ms-unit">°C</span></span>
+          </div>
+        </div>
+
+        <div class="monitor-stat">
+          <div class="ms-icon c-blue">💧</div>
+          <div class="ms-info">
+            <span class="ms-label">Độ ẩm đất <span class="badge" id="hum-badge">Tốt</span></span>
+            <span class="ms-val"><span id="doam">--</span><span class="ms-unit">%</span></span>
+          </div>
+        </div>
+
+        <div class="monitor-stat">
+          <div class="ms-icon c-yellow">🌬️</div>
+          <div class="ms-info">
+            <span class="ms-label">Độ ẩm KK <span class="badge" id="air-badge">Tốt</span></span>
+            <span class="ms-val"><span id="doamkk">--</span><span class="ms-unit">%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- COL 2: Biểu đồ -->
+      <div class="panel-chart">
+        <div class="monitor-chart-title">
+          <span>◈ BIỂU ĐỒ GIÁM SÁT</span>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button class="btn-refresh" onclick="forceChartUpdate()">⚡ LẤY MỐC HIỆN TẠI</button>
+            <span class="chart-ts">CẬP NHẬT: <span id="chart-time">--:--:--</span></span>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="sensorChart"></canvas>
+        </div>
+      </div>
+
+      <!-- COL 3: Thiết bị -->
+      <div class="panel-devices">
+        <div class="panel-title">⬡ Thiết Bị Điều Khiển</div>
+        <div class="devices-container">
+
+          <!-- Máy bơm -->
+          <div class="dev-mini card device-card" id="device-pump">
+            <div class="dev-mini-top">
+              <span class="dev-mini-icon">💧</span>
+              <span class="dev-mini-name">Máy bơm</span>
+              <span class="dev-state" id="pump-state"><span class="dot-off"></span> Tắt</span>
+            </div>
+            <div class="dev-btns">
+              <div class="toggle" id="pump-toggle" onclick="toggleDevice('pump')">
+                <div class="knob" id="pump-knob"></div>
+              </div>
+            </div>
+            <div class="ctrl-block">
+              <div class="ctrl-header">
+                <span class="ctrl-label">💧 Công suất</span>
+                <span class="ctrl-badge ctrl-badge--blue" id="pump-power-val">60%</span>
+              </div>
+              <div class="ctrl-track-row">
+                <span class="ctrl-icon">🔅</span>
+                <input type="range" id="pump-power" class="ctrl-slider ctrl-slider--blue"
+                  min="0" max="100" value="60"
+                  oninput="onCtrlInput('pump','power',this.value)"
+                  onchange="setCtrlValue('pump','power',this.value)">
+                <span class="ctrl-icon">🔆</span>
+              </div>
+            </div>
+            <div class="dev-foot">
+              <span>⏱ <span id="pump-last">--:--</span></span>
+              <span>◈ <span id="pump-count">0</span></span>
+            </div>
+          </div>
+
+          <!-- Đèn LED -->
+          <div class="dev-mini card device-card" id="device-led">
+            <div class="dev-mini-top">
+              <span class="dev-mini-icon">💡</span>
+              <span class="dev-mini-name">Đèn LED</span>
+              <span class="dev-state" id="led-state"><span class="dot-off"></span> Tắt</span>
+            </div>
+            <div class="dev-btns">
+              <div class="toggle" id="led-toggle" onclick="toggleDevice('led')">
+                <div class="knob" id="led-knob"></div>
+              </div>
+            </div>
+            <div class="ctrl-block">
+              <div class="ctrl-header">
+                <span class="ctrl-label">☀️ Độ sáng</span>
+                <span class="ctrl-badge ctrl-badge--yellow" id="led-brightness-val">80%</span>
+              </div>
+              <div class="ctrl-track-row">
+                <span class="ctrl-icon">🌑</span>
+                <input type="range" id="led-brightness" class="ctrl-slider ctrl-slider--yellow"
+                  min="0" max="100" value="80"
+                  oninput="onCtrlInput('led','brightness',this.value)"
+                  onchange="setCtrlValue('led','brightness',this.value)">
+                <span class="ctrl-icon">🌕</span>
+              </div>
+            </div>
+            <div class="dev-foot">
+              <span>⏱ <span id="led-last">--:--</span></span>
+              <span>◈ <span id="led-count">0</span></span>
+            </div>
+          </div>
+
+          <!-- Quạt -->
+          <div class="dev-mini card device-card" id="device-fan">
+            <div class="dev-mini-top">
+              <span class="dev-mini-icon" id="fan-emoji">🌀</span>
+              <span class="dev-mini-name">Quạt</span>
+              <span class="dev-state" id="fan-state"><span class="dot-off"></span> Tắt</span>
+            </div>
+            <div class="dev-btns">
+              <div class="toggle" id="fan-toggle" onclick="toggleDevice('fan')">
+                <div class="knob" id="fan-knob"></div>
+              </div>
+            </div>
+            <div class="ctrl-block">
+              <div class="ctrl-header">
+                <span class="ctrl-label">🌀 Tốc độ</span>
+                <span class="ctrl-badge ctrl-badge--cyan" id="fan-speed-val">50%</span>
+              </div>
+              <div class="ctrl-track-row">
+                <span class="ctrl-icon">🍃</span>
+                <input type="range" id="fan-speed" class="ctrl-slider ctrl-slider--cyan"
+                  min="0" max="100" value="50"
+                  oninput="onCtrlInput('fan','speed',this.value)"
+                  onchange="setCtrlValue('fan','speed',this.value)">
+                <span class="ctrl-icon">💨</span>
+              </div>
+            </div>
+            <div class="dev-foot">
+              <span>⏱ <span id="fan-last">--:--</span></span>
+              <span>◈ <span id="fan-count">0</span></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer">
+    <div class="footer-left">
+      <span class="footer-brand">⬡ PlantCare IoT</span>
+      <span class="footer-copy">Hệ thống chăm sóc cây trồng thông minh</span>
+    </div>
+    <div class="footer-right">
+      <span>📞 0854948186</span>
+      <span>🔥 Firebase Realtime DB</span>
+    </div>
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.2.10/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.2.10/firebase-database.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.2.10/firebase-analytics.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+
+  <!-- ===== AI CHATBOX ===== -->
+  <button id="chat-fab" title="Trợ lý AI PlantBot">
+    <span class="chat-fab-icon">🤖</span>
+    <span id="chat-dot" class="chat-fab-dot"></span>
+  </button>
+
+  <div id="chat-panel">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <span class="chat-header-avatar">🌿</span>
+        <div>
+          <div class="chat-header-name">PlantBot AI</div>
+          <div class="chat-header-sub">Trợ lý chăm sóc cây thông minh</div>
+        </div>
+      </div>
+      <button id="chat-close" title="Đóng">✕</button>
+    </div>
+
+    <div id="chat-messages" class="chat-messages"></div>
+
+    <div class="chat-chips">
+      <button class="chip" onclick="sendQuick('Trạng thái thiết bị')">◈ Trạng thái</button>
+      <button class="chip" onclick="sendQuick('Nhiệt độ bao nhiêu?')">🌡️ Nhiệt độ</button>
+      <button class="chip" onclick="sendQuick('Bật đèn LED')">💡 Bật đèn</button>
+      <button class="chip" onclick="sendQuick('Tắt quạt')">🌀 Tắt quạt</button>
+      <button class="chip" onclick="sendQuick('Độ ẩm đất?')">💧 Độ ẩm</button>
+    </div>
+
+    <div class="chat-input-bar">
+      <input id="chat-input" type="text" placeholder="Nhập lệnh... (vd: Bật đèn LED)" autocomplete="off">
+      <button id="chat-send">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="chat-ai.js"></script>
+</body>
+
+</html>

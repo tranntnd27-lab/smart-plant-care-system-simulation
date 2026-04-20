@@ -1,0 +1,51 @@
+{
+    "version": 1,
+    "author": "Gemini Code Assist",
+    "editor": "wokwi",
+    "parts": [
+        { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+        { "type": "wokwi-dht22", "id": "dht1", "top": -70, "left": -200, "attrs": {} },
+        { "type": "wokwi-potentiometer", "id": "pot1", "top": 250, "left": -460, "attrs": {} },
+        { "type": "wokwi-potentiometer", "id": "pot2", "top": 250, "left": -360, "attrs": {} },
+        { "type": "wokwi-potentiometer", "id": "pot3", "top": 250, "left": -260, "attrs": {} },
+        { "type": "wokwi-led", "id": "led1", "top": -80, "left": 250, "attrs": { "color": "yellow", "label": "Đèn Cây" } },
+        { "type": "wokwi-resistor", "id": "r1", "top": -40, "left": 250, "attrs": { "value": "220" } },
+        { "type": "wokwi-led", "id": "led2", "top": 20, "left": 250, "attrs": { "color": "blue", "label": "Máy Bơm" } },
+        { "type": "wokwi-resistor", "id": "r2", "top": 60, "left": 250, "attrs": { "value": "220" } },
+        { "type": "wokwi-led", "id": "led3", "top": 120, "left": 250, "attrs": { "color": "green", "label": "Quạt" } },
+        { "type": "wokwi-resistor", "id": "r3", "top": 160, "left": 250, "attrs": { "value": "220" } }
+    ],
+    "connections": [
+        ["esp:TX", "$serialMonitor:RX", "", []],
+        ["esp:RX", "$serialMonitor:TX", "", []],
+
+        ["dht1:VCC", "esp:3V3", "red", ["v50", "h-60", "v10"]],
+        ["dht1:GND", "esp:GND.1", "black", ["v60", "h-50", "v10"]],
+        ["dht1:SDA", "esp:4", "cyan", ["v70", "h330"]],
+
+        ["pot1:VCC", "esp:3V3", "red", ["v30", "h240", "v-10"]],
+        ["pot1:GND", "esp:GND.1", "black", ["v40", "h235", "v10"]],
+        ["pot1:SIG", "esp:34", "orange", ["v70", "h230", "v-10"]],
+
+        ["pot2:VCC", "esp:3V3", "red", ["v30", "h140", "v-10"]],
+        ["pot2:GND", "esp:GND.1", "black", ["v40", "h135", "v10"]],
+        ["pot2:SIG", "esp:35", "blue", ["v60", "h140", "v-10"]],
+
+        ["pot3:VCC", "esp:3V3", "red", ["v30", "h40", "v-10"]],
+        ["pot3:GND", "esp:GND.1", "black", ["v40", "h35", "v10"]],
+        ["pot3:SIG", "esp:32", "green", ["v50", "h50", "v-10"]],
+
+        ["esp:26", "led1:A", "yellow", ["h-20", "v-180", "h340", "v10"]],
+        ["esp:27", "led2:A", "blue", ["h-30", "v-190", "h350", "v10"]],
+        ["esp:14", "led3:A", "green", ["h-40", "v-200", "h360", "v10"]],
+
+        ["led1:C", "r1:1", "black", ["v0"]],
+        ["led2:C", "r2:1", "black", ["v0"]],
+        ["led3:C", "r3:1", "black", ["v0"]],
+
+        ["r1:2", "esp:GND.2", "black", ["v20", "h-110", "v10"]],
+        ["r2:2", "r1:2", "black", ["v0"]],
+        ["r3:2", "r2:2", "black", ["v0"]]
+    ],
+    "dependencies": {}
+}
